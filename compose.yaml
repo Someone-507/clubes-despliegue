@@ -54,7 +54,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_API_PASSWORD}
     volumes:
       - api_data:/var/lib/postgresql/data
-      - ./database/bd_api/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./database/bd_api/init.sql:/docker-entrypoint-initdb.d/01-tablas.sql:ro
+      - ./database/bd_api/datos_iniciales.sql:/docker-entrypoint-initdb.d/02-datos.sql:ro
 
 volumes:
   web_data:
